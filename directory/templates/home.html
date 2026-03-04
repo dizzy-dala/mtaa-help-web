@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="hero d-flex align-items-center">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-7">
+        <h1 class="display-5">Support Local Businesses</h1>
+        <p class="lead text-muted">Discover neighbourhood shops, services and food spots — all in one place.</p>
+        <a href="{% url 'business_list' %}" class="btn btn-accent btn-lg me-2"><i class="bi bi-shop me-1"></i> Browse Businesses</a>
+        <a href="{% url 'add_business' %}" class="btn btn-outline-primary btn-lg"><i class="bi bi-plus-circle me-1"></i> Add a Business</a>
+      </div>
+      <div class="col-md-5 text-center d-none d-md-block">
+        <img src="{% static 'images/placeholder.png' %}" alt="community" class="img-fluid rounded shadow-sm">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h3 class="mb-3">Categories</h3>
+    <div class="d-flex flex-wrap gap-2 mb-4">
+      {% for category in categories %}
+        <span class="badge bg-light text-dark py-2 px-3">
+          <i class="bi bi-tags me-1"></i> {{ category.name }}
+        </span>
+      {% endfor %}
+    </div>
+
+    <h3 class="mb-3">Latest Businesses</h3>
+    <div class="business-grid">
+      {% for business in businesses %}
+        <div class="business-card">
+          {% if business.image %}
+            <img src="{{ business.image.url }}" alt="{{ business.name }}">
+          {% else %}
+            <img src="{% static 'images/placeholder.svg' %}" alt="No image">
+          {% endif %}
+          <h4 class="mt-2">{{ business.name }}</h4>
+          <p class="text-muted small">{{ business.location }}</p>
+          <p>{{ business.description|truncatewords:12 }}</p>
+          <a href="{% url 'business_detail' business.id %}" class="btn btn-outline-primary"><i class="bi bi-eye me-1"></i> View</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
