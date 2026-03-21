@@ -7,30 +7,32 @@
     <div class="container">
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h2 class="m-0">All Businesses</h2>
-            <a href="{% url 'add_business' %}" class="btn btn-accent"><i class="bi bi-plus-lg me-1"></i> Add Business</a>
+            <a href="{% url 'add_business' %}" class="btn btn-accent"><i class="bi bi-plus-lg me-1"></i> Add
+                Business</a>
         </div>
 
         {% if businesses %}
-            <div class="business-grid">
-                {% for business in businesses %}
-                    <div class="business-card">
-                        {% if business.image %}
-                            <img src="{{ business.image.url }}" alt="{{ business.name }}">
-                        {% else %}
-                            <img src="{% static 'images/placeholder.svg' %}" alt="placeholder">
-                        {% endif %}
-                        <h4 class="mt-2">{{ business.name }}</h4>
-                        <p class="text-muted small">{{ business.location }}</p>
-                        <p>{{ business.description|truncatewords:18 }}</p>
-                        <div class="d-flex gap-2">
-                            <a href="{% url 'business_detail' business.id %}" class="btn btn-outline-primary btn-sm"><i class="bi bi-eye"></i> View</a>
-                            <a href="#" class="btn btn-light btn-sm"><i class="bi bi-geo me-1"></i> Map</a>
-                        </div>
-                    </div>
-                {% endfor %}
+        <div class="business-grid">
+            {% for business in businesses %}
+            <div class="business-card">
+                {% if business.image %}
+                <img src="{{ business.image.url }}" alt="{{ business.name }}">
+                {% else %}
+                <img src="{% static 'images/placeholder.svg' %}" alt="placeholder">
+                {% endif %}
+                <h4 class="mt-2">{{ business.name }}</h4>
+                <p class="text-muted small">{{ business.location }}</p>
+                <p>{{ business.description|truncatewords:18 }}</p>
+                <div class="d-flex gap-2">
+                    <a href="{% url 'business_detail' business.id %}" class="btn btn-outline-primary btn-sm"><i
+                            class="bi bi-eye"></i> View</a>
+                    <a href="#" class="btn btn-light btn-sm"><i class="bi bi-geo me-1"></i> Map</a>
+                </div>
             </div>
+            {% endfor %}
+        </div>
         {% else %}
-            <p>No businesses added yet.</p>
+        <p>No businesses added yet.</p>
         {% endif %}
     </div>
 </div>

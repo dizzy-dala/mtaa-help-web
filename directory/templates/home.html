@@ -3,50 +3,164 @@
 
 {% block content %}
 
-<section class="hero d-flex align-items-center">
-  <div class="container">
+<section class="hero hero-enhanced d-flex align-items-center position-relative overflow-hidden">
+  <div class="container position-relative z-index-1">
     <div class="row align-items-center">
       <div class="col-md-7">
-        <h1 class="display-5">Support Local Businesses</h1>
-        <p class="lead text-muted">Discover neighbourhood shops, services and food spots — all in one place.</p>
-        <a href="{% url 'business_list' %}" class="btn btn-accent btn-lg me-2"><i class="bi bi-shop me-1"></i> Browse Businesses</a>
-        <a href="{% url 'add_business' %}" class="btn btn-outline-primary btn-lg"><i class="bi bi-plus-circle me-1"></i> Add a Business</a>
+        <h1 class="display-4 fw-bold text-dark mb-3 animate__animated animate__fadeInUp">Support Local Businesses</h1>
+        <div class="mb-4 animate__animated animate__fadeInUp animate__delay-1s">
+          <img src="{% static 'images/business idea.jpeg' %}" alt="Support Local Businesses" class="img-fluid rounded shadow-sm mb-3 hero-image">
+        </div>
+        <p class="lead text-dark mb-4 animate__animated animate__fadeInUp animate__delay-1s">Discover neighbourhood shops, services and food spots — all in one place.</p>
+        <div class="animate__animated animate__fadeInUp animate__delay-2s">
+          <a href="{% url 'business_list' %}" class="btn btn-accent btn-lg me-3 shadow-sm"><i class="bi bi-shop me-2"></i> Browse Businesses</a>
+          <a href="{% url 'add_business' %}" class="btn btn-outline-primary btn-lg shadow-sm me-3"><i class="bi bi-plus-circle me-2"></i> Add a Business</a>
+          <a href="#categories" class="btn btn-secondary-custom btn-lg shadow-sm"><i class="bi bi-search me-2"></i> Explore Categories</a>
+        </div>
       </div>
-      <div class="col-md-5 text-center d-none d-md-block">
-        <img src="{% static 'images/placeholder.png' %}" alt="community" class="img-fluid rounded shadow-sm">
+      <div class="col-md-5 text-center d-none d-md-block animate__animated animate__fadeInRight animate__delay-1s">
+        <div class="card shadow-lg border-0 rounded-3 overflow-hidden">
+          <img src="{% static 'images/placeholder.png' %}" alt="community" class="img-fluid">
+          <div class="card-body bg-white">
+            <h5 class="card-title text-primary">Join Our Community</h5>
+            <p class="card-text text-muted">Connect with local entrepreneurs and support your neighborhood.</p>
+          </div>
+        </div>
       </div>
+    </div>
+  </div>
+  <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-25"></div>
+</section>
+
+<section class="py-5 bg-white" id="categories">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="display-6 fw-bold text-dark mb-3">Explore Categories</h2>
+      <p class="text-muted lead">Find businesses in your favorite categories</p>
+      <div class="row justify-content-center mb-4">
+        <div class="col-md-6">
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="text" class="form-control" placeholder="Search categories..." id="categorySearch">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex flex-wrap justify-content-center gap-3 mb-5" id="categoriesContainer">
+      {% for category in categories %}
+        {% cycle 'category-primary' 'category-accent' 'category-secondary' 'category-success' 'category-info' as category_class silent %}
+        <div class="category-card position-relative overflow-hidden rounded-pill shadow-sm border-0 {{ category_class }} animate__animated animate__fadeInUp">
+          <div class="d-flex align-items-center justify-content-center py-3 px-4">
+            {% if category.name|lower == 'food' or category.name|lower == 'restaurant' %}
+              <i class="bi bi-cup-hot-fill me-2 fs-5"></i>
+            {% elif category.name|lower == 'shopping' or category.name|lower == 'retail' %}
+              <i class="bi bi-bag-fill me-2 fs-5"></i>
+            {% elif category.name|lower == 'services' or category.name|lower == 'professional' %}
+              <i class="bi bi-tools me-2 fs-5"></i>
+            {% elif category.name|lower == 'health' or category.name|lower == 'medical' %}
+              <i class="bi bi-heart-pulse-fill me-2 fs-5"></i>
+            {% elif category.name|lower == 'entertainment' %}
+              <i class="bi bi-film me-2 fs-5"></i>
+            {% else %}
+              <i class="bi bi-tags-fill me-2 fs-5"></i>
+            {% endif %}
+            <span class="fw-semibold">{{ category.name }}</span>
+            <span class="badge bg-white bg-opacity-25 ms-2 rounded-pill px-2 py-1 small">{{ category.businesses.count|default:0 }}</span>
+          </div>
+          <div class="category-hover-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-white bg-opacity-10 opacity-0 transition-all">
+            <span class="text-white fw-bold">Explore →</span>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="text-center">
+      <a href="{% url 'business_list' %}" class="btn btn-primary btn-lg shadow-sm">
+        <i class="bi bi-grid-3x3-gap me-2"></i> Browse All Categories
+      </a>
     </div>
   </div>
 </section>
 
-<section>
+<section class="py-5 gradient-bg">
   <div class="container">
-    <h3 class="mb-3">Categories</h3>
-    <div class="d-flex flex-wrap gap-2 mb-4">
-      {% for category in categories %}
-        <span class="badge bg-light text-dark py-2 px-3">
-          <i class="bi bi-tags me-1"></i> {{ category.name }}
-        </span>
-      {% endfor %}
+    <div class="text-center mb-5">
+      <h2 class="display-6 fw-bold text-dark mb-3">Latest Businesses</h2>
+      <p class="text-muted lead">Check out the newest additions to our directory</p>
     </div>
-
-    <h3 class="mb-3">Latest Businesses</h3>
     <div class="business-grid">
       {% for business in businesses %}
-        <div class="business-card">
-          {% if business.image %}
-            <img src="{{ business.image.url }}" alt="{{ business.name }}">
-          {% else %}
-            <img src="{% static 'images/placeholder.svg' %}" alt="No image">
-          {% endif %}
-          <h4 class="mt-2">{{ business.name }}</h4>
-          <p class="text-muted small">{{ business.location }}</p>
-          <p>{{ business.description|truncatewords:12 }}</p>
-          <a href="{% url 'business_detail' business.id %}" class="btn btn-outline-primary"><i class="bi bi-eye me-1"></i> View</a>
+        <div class="business-card card h-100 border-0 shadow-sm">
+          <div class="card-img-wrapper position-relative overflow-hidden rounded-top">
+            {% if business.image %}
+              <img src="{{ business.image.url }}" alt="{{ business.name }}" class="card-img-top">
+            {% else %}
+              <img src="{% static 'images/placeholder.svg' %}" alt="No image" class="card-img-top">
+            {% endif %}
+            <div class="card-img-overlay d-flex align-items-center justify-content-center bg-dark bg-opacity-50 opacity-0 hover-opacity-100 transition-all">
+              <a href="{% url 'business_detail' business.id %}" class="btn btn-light btn-lg"><i class="bi bi-eye me-2"></i>View Details</a>
+            </div>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title fw-bold text-dark mb-2">{{ business.name }}</h5>
+            <p class="card-text text-muted small mb-2"><i class="bi bi-geo-alt me-1"></i>{{ business.location }}</p>
+            <p class="card-text text-muted flex-grow-1">{{ business.description|truncatewords:15 }}</p>
+            <div class="mt-auto">
+              <div class="d-flex gap-2 mb-2">
+                <a href="tel:{{ business.phone }}" class="btn btn-success-custom btn-sm flex-fill"><i class="bi bi-telephone me-1"></i> Call</a>
+                <button class="btn btn-outline-warning btn-sm flex-fill"><i class="bi bi-heart me-1"></i> Save</button>
+              </div>
+              <a href="{% url 'business_detail' business.id %}" class="btn btn-outline-primary w-100"><i class="bi bi-eye me-2"></i> View Business</a>
+            </div>
+          </div>
         </div>
       {% endfor %}
     </div>
   </div>
 </section>
+
+<section class="py-5 cta-section">
+  <div class="container text-center">
+    <h2 class="display-6 fw-bold mb-3">Ready to Join Our Community?</h2>
+    <p class="lead mb-4">Connect with local businesses and support your neighborhood economy</p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a href="{% url 'register' %}" class="btn btn-light btn-lg shadow-sm"><i class="bi bi-person-plus me-2"></i> Sign Up Free</a>
+      <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg shadow-sm"><i class="bi bi-box-arrow-in-right me-2"></i> Sign In</a>
+      <a href="mailto:contact@mtaaconnect.com" class="btn btn-info-custom btn-lg shadow-sm"><i class="bi bi-envelope me-2"></i> Contact Us</a>
+      <a href="#top" class="btn btn-outline-light btn-lg shadow-sm"><i class="bi bi-arrow-up me-2"></i> Back to Top</a>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const searchInput = document.getElementById('categorySearch');
+  const categoriesContainer = document.getElementById('categoriesContainer');
+  const categoryCards = categoriesContainer.querySelectorAll('.category-card');
+
+  searchInput.addEventListener('input', function() {
+    const searchTerm = this.value.toLowerCase().trim();
+
+    categoryCards.forEach(card => {
+      const categoryName = card.textContent.toLowerCase();
+      if (categoryName.includes(searchTerm)) {
+        card.style.display = 'block';
+        card.classList.add('animate__fadeIn');
+      } else {
+        card.style.display = 'none';
+        card.classList.remove('animate__fadeIn');
+      }
+    });
+  });
+
+  // Add click functionality to category cards
+  categoryCards.forEach(card => {
+    card.addEventListener('click', function() {
+      const categoryName = this.textContent.trim().split(' ')[0]; // Get first word (category name)
+      // You could redirect to filtered business list here
+      console.log('Clicked category:', categoryName);
+    });
+  });
+});
+</script>
 
 {% endblock %}
